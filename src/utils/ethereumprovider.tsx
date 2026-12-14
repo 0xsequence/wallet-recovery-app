@@ -1,6 +1,7 @@
 import EthereumProvider from '@walletconnect/ethereum-provider'
 import { useEffect, useState } from 'react'
 
+import { DEFAULT_PUBLIC_RPC_LIST, IGNORED_CHAIN_IDS } from '~/constants/network'
 import { WALLET_CONNECT_PROJECT_ID } from '~/constants/wallet-context'
 
 import { useStore } from '~/stores'
@@ -18,11 +19,18 @@ export const getWalletConnectProviderDetail = (provider: EthereumProvider) => {
   }
 }
 
+// Every chain the app has an RPC for, so the WalletConnect session can switch to the chain of any transfer.
+// Mainnet first: optionalChains needs at least one chain.
+const WALLET_CONNECT_CHAIN_IDS: [number, ...number[]] = [
+  1,
+  ...[...DEFAULT_PUBLIC_RPC_LIST.keys()].filter(chainId => chainId !== 1 && !IGNORED_CHAIN_IDS.has(chainId))
+]
+
 export async function createProvider(showQr: boolean): Promise<EthereumProvider> {
   const provider = await EthereumProvider.init({
     projectId: WALLET_CONNECT_PROJECT_ID,
     showQrModal: showQr,
-    optionalChains: [1],
+    optionalChains: WALLET_CONNECT_CHAIN_IDS,
     metadata: {
       name: 'Sequence Recovery Wallet External Wallet',
       description: '',
