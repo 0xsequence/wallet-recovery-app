@@ -63,14 +63,14 @@ importers:
         specifier: 2.3.41
         version: 2.3.41(ethers@6.13.4)
       '@0xsequence/wallet-core':
-        specifier: 3.0.0-beta.18
-        version: 3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)
+        specifier: 3.0.14
+        version: 3.0.14(typescript@5.7.2)(zod@3.25.76)
       '@0xsequence/wallet-primitives':
-        specifier: 3.0.0-beta.18
-        version: 3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)
+        specifier: 3.0.15
+        version: 3.0.15(typescript@5.7.2)(zod@3.25.76)
       '@0xsequence/wallet-wdk':
-        specifier: 3.0.0-beta.18
-        version: 3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)
+        specifier: 3.1.3
+        version: 3.1.3(typescript@5.7.2)(zod@3.25.76)
       '@radix-ui/react-popover':
         specifier: 1.1.2
         version: 1.1.2(@types/react-dom@18.3.1)(@types/react@18.3.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -214,11 +214,11 @@ packages:
     peerDependencies:
       ethers: '>=6'
 
-  '@0xsequence/guard@3.0.0-beta.18':
-    resolution: {integrity: sha512-KFL08ScnNwDddVUSrXD+g0KTRLk2n0o3+m2RJy8vklzBe8miF8W3fQtlZ1SM8Nb//l07+ldFsaKYdHfgCKqeZA==}
+  '@0xsequence/guard@3.0.13':
+    resolution: {integrity: sha512-EeJ2zfQ2+SpER2zp/LOFAPJKTcJ7ps9IaL5g+j+9/+4WQH0sH13Tq1nWLwcAhfYBPlQ69Doqnrp8Ch4t3fs41g==}
 
-  '@0xsequence/identity-instrument@3.0.0-beta.18':
-    resolution: {integrity: sha512-CsdRhRAYP2C0ALTo88TiMWNl1r5jUXaejHDE6NutoE8op6f2afSY4gnAtGIgj0RzMuTVz69uuCg3y9H9zd9OKw==}
+  '@0xsequence/identity-instrument@3.0.13':
+    resolution: {integrity: sha512-uOamTVbIoIX+mQlTIdqY3LGy1geQcHupUa0k7J1zJAf43FwA7u+FK6pn56o4mirb/u5KTlNBWAPbmm1cQLZBZg==}
 
   '@0xsequence/indexer@2.3.41':
     resolution: {integrity: sha512-zAclbFgafj9O8+t4x7UmyNQu359SHY32aOGRQWsl5E7TvrfgPrAfDMW8Rfsu++fNwEhIgOt5gkL0kbyvUGKtLQ==}
@@ -249,8 +249,8 @@ packages:
     peerDependencies:
       ethers: '>=6'
 
-  '@0xsequence/relayer@3.0.0-beta.18':
-    resolution: {integrity: sha512-E9/SMG0fTm/egE2WOWgCnRamw1BCGVHG+lJ6WdJLgLfRovItOOYXigT7XC3zyCmCMlw5VJw2vCNlgfZ2s3ldgQ==}
+  '@0xsequence/relayer@3.1.2':
+    resolution: {integrity: sha512-ov5swL4xsWPN61DoBUlB6qGpO2i1yO4E0B7PJSn+W7s1QIgI9MvX6W/QjrGi61mm0ipgDzXtHpGoUdFpI4ObNA==}
 
   '@0xsequence/replacer@2.3.41':
     resolution: {integrity: sha512-RHCkpDUy9yOgajm72+0LQqcWIOAkT8ar64GW1qH5qjLjijr7jMr7o5jDmBJKNSv0Ku5AVeml/YlzkADbYcqYBg==}
@@ -275,14 +275,14 @@ packages:
     peerDependencies:
       ethers: '>=6'
 
-  '@0xsequence/wallet-core@3.0.0-beta.18':
-    resolution: {integrity: sha512-Rc1q6SInB+iZj31GhBXtsYJ2sx87hEcX6ky5oxAsoO7ueG6xMxqB/d/Fa5EBW4GN5uGkGCnROTf4krVSTqGJcA==}
+  '@0xsequence/wallet-core@3.0.14':
+    resolution: {integrity: sha512-qeDTWlGl9SQxIlA8vqcEp52k6uBmHpa7vlHu4YzrhkAnsaq0DoN8Bkx6eniJIHa0s3GHpyIwsgz/1r0rhrSO4w==}
 
-  '@0xsequence/wallet-primitives@3.0.0-beta.18':
-    resolution: {integrity: sha512-KzBrQrVhQDQB1PCcXQw3WzrVSojLtJnC8OI/gjehMjdJ8eLOqoaWru4a0cA418WTzHqID6oRr0im4hK88IABpQ==}
+  '@0xsequence/wallet-primitives@3.0.15':
+    resolution: {integrity: sha512-CiHdRPR5+EbLsI1yrEVREXI9OaEWA0xmWH1RC+/drqIGH+bt+1cnH8ZTQ1zAGWTrHctKi5MbZ3hbVJmDzVLPiA==}
 
-  '@0xsequence/wallet-wdk@3.0.0-beta.18':
-    resolution: {integrity: sha512-mt1w2WhnQp9RU6m0iEadfj6PphqKXHlCf6KPPuUh75o4YoUF7HUZX0v9AvX1m8h75OliHwOSKngRnlJ0pM1v0Q==}
+  '@0xsequence/wallet-wdk@3.1.3':
+    resolution: {integrity: sha512-zhBqihPbQWqxs2VCJIr/FZtrCdoyh/mGtySsbGsm4L3MMMSIxEYvii9ZFPtFMosBSbvsyfY7jjFMDXVmGq+mmA==}
 
   '@0xsequence/wallet@2.3.41':
     resolution: {integrity: sha512-GgC5FbHxSwsJBSdAxU42U/OUSLIc2cA63hNdVqojmdi05W6kxYdIrvvLKHToKTSiLOuBdXh1GvA4i6v69vUSxA==}
@@ -4621,8 +4621,8 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0
 
-  uuid@13.0.2:
-    resolution: {integrity: sha512-vzi9uRZ926x4XV73S/4qQaTwPXM2JBj6/6lI/byHH1jOpCzb0zDbfytgA9LcN/hzb2l7WQSQnxITOVx5un/wGw==}
+  uuid@14.0.3:
+    resolution: {integrity: sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==}
     hasBin: true
 
   valtio@2.1.7:
@@ -4923,14 +4923,14 @@ snapshots:
       ethers: 6.13.4
       js-base64: 3.7.7
 
-  '@0xsequence/guard@3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)':
+  '@0xsequence/guard@3.0.13(typescript@5.7.2)(zod@3.25.76)':
     dependencies:
       ox: 0.9.17(typescript@5.7.2)(zod@3.25.76)
     transitivePeerDependencies:
       - typescript
       - zod
 
-  '@0xsequence/identity-instrument@3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)':
+  '@0xsequence/identity-instrument@3.0.13(typescript@5.7.2)(zod@3.25.76)':
     dependencies:
       json-canonicalize: 2.0.0
       jwt-decode: 4.0.0
@@ -4983,14 +4983,15 @@ snapshots:
       '@0xsequence/utils': 2.3.41(ethers@6.13.4)
       ethers: 6.13.4
 
-  '@0xsequence/relayer@3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)':
+  '@0xsequence/relayer@3.1.2(typescript@5.7.2)(zod@3.25.76)':
     dependencies:
-      '@0xsequence/wallet-primitives': 3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)
+      '@0xsequence/wallet-primitives': 3.0.15(typescript@5.7.2)(zod@3.25.76)
       mipd: 0.0.7(typescript@5.7.2)
       ox: 0.9.17(typescript@5.7.2)(zod@3.25.76)
-      viem: 2.45.0(typescript@5.7.2)(zod@3.25.76)
+      viem: 2.58.8(typescript@5.7.2)(zod@3.25.76)
     transitivePeerDependencies:
       - bufferutil
+      - mppx
       - typescript
       - utf-8-validate
       - zod
@@ -5025,41 +5026,43 @@ snapshots:
       ethers: 6.13.4
       js-base64: 3.7.7
 
-  '@0xsequence/wallet-core@3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)':
+  '@0xsequence/wallet-core@3.0.14(typescript@5.7.2)(zod@3.25.76)':
     dependencies:
-      '@0xsequence/guard': 3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)
-      '@0xsequence/relayer': 3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)
-      '@0xsequence/wallet-primitives': 3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)
+      '@0xsequence/guard': 3.0.13(typescript@5.7.2)(zod@3.25.76)
+      '@0xsequence/relayer': 3.1.2(typescript@5.7.2)(zod@3.25.76)
+      '@0xsequence/wallet-primitives': 3.0.15(typescript@5.7.2)(zod@3.25.76)
       mipd: 0.0.7(typescript@5.7.2)
       ox: 0.9.17(typescript@5.7.2)(zod@3.25.76)
-      viem: 2.45.0(typescript@5.7.2)(zod@3.25.76)
+      viem: 2.58.8(typescript@5.7.2)(zod@3.25.76)
     transitivePeerDependencies:
       - bufferutil
+      - mppx
       - typescript
       - utf-8-validate
       - zod
 
-  '@0xsequence/wallet-primitives@3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)':
+  '@0xsequence/wallet-primitives@3.0.15(typescript@5.7.2)(zod@3.25.76)':
     dependencies:
       ox: 0.9.17(typescript@5.7.2)(zod@3.25.76)
     transitivePeerDependencies:
       - typescript
       - zod
 
-  '@0xsequence/wallet-wdk@3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)':
+  '@0xsequence/wallet-wdk@3.1.3(typescript@5.7.2)(zod@3.25.76)':
     dependencies:
-      '@0xsequence/guard': 3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)
-      '@0xsequence/identity-instrument': 3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)
-      '@0xsequence/relayer': 3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)
+      '@0xsequence/guard': 3.0.13(typescript@5.7.2)(zod@3.25.76)
+      '@0xsequence/identity-instrument': 3.0.13(typescript@5.7.2)(zod@3.25.76)
+      '@0xsequence/relayer': 3.1.2(typescript@5.7.2)(zod@3.25.76)
       '@0xsequence/tee-verifier': 0.1.2
-      '@0xsequence/wallet-core': 3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)
-      '@0xsequence/wallet-primitives': 3.0.0-beta.18(typescript@5.7.2)(zod@3.25.76)
+      '@0xsequence/wallet-core': 3.0.14(typescript@5.7.2)(zod@3.25.76)
+      '@0xsequence/wallet-primitives': 3.0.15(typescript@5.7.2)(zod@3.25.76)
       idb: 8.0.3
       jwt-decode: 4.0.0
       ox: 0.9.17(typescript@5.7.2)(zod@3.25.76)
-      uuid: 13.0.2
+      uuid: 14.0.3
     transitivePeerDependencies:
       - bufferutil
+      - mppx
       - typescript
       - utf-8-validate
       - zod
@@ -9392,7 +9395,6 @@ snapshots:
       typescript: 5.7.2
     transitivePeerDependencies:
       - zod
-    optional: true
 
   ox@0.6.9(typescript@5.7.2)(zod@3.25.76):
     dependencies:
@@ -9956,7 +9958,7 @@ snapshots:
       react: 18.3.1
     optional: true
 
-  uuid@13.0.2: {}
+  uuid@14.0.3: {}
 
   valtio@2.1.7(@types/react@18.3.12)(react@18.3.1):
     dependencies:
@@ -10015,7 +10017,6 @@ snapshots:
       - bufferutil
       - utf-8-validate
       - zod
-    optional: true
 
   vite-node@6.0.0(jiti@2.6.1):
     dependencies:
