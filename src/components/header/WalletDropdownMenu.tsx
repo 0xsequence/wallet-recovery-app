@@ -11,7 +11,7 @@ import {
   PopoverTrigger,
   PopoverContent,
 } from '@0xsequence/design-system'
-import { useEffect, useState } from 'react'
+import { startTransition, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { useObservable, useStore } from '~/stores'
@@ -107,8 +107,12 @@ export default function SettingsDropdownMenu() {
           <ConfirmSignOut
             handleSignOut={signOut => {
               if (signOut) {
-                authStore.logout()
-                navigate('/')
+                startTransition(() => {
+                  authStore.logout()
+                  navigate('/')
+                  setIsConfirmSignOutModalOpen(false)
+                })
+                return
               }
               setIsConfirmSignOutModalOpen(false)
             }}
