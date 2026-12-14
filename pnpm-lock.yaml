@@ -20,7 +20,7 @@ overrides:
   picomatch@>=2.0.0 <2.3.2: ^2.3.2
   elliptic@>=6.0.0 <6.6.1: ^6.6.1
   '@babel/core@>=7.0.0 <7.29.6': ^7.29.6
-  ws@>=8.0.0 <8.21.0: ^8.21.0
+  ws@>=8.0.0 <8.23.0: ^8.23.0
   ws@>=7.0.0 <7.5.11: ^7.5.11
   postcss@>=8.0.0 <8.5.23: ^8.5.23
   defu@>=6.0.0 <6.1.5: ^6.1.5
@@ -3563,7 +3563,7 @@ packages:
   isows@1.0.7:
     resolution: {integrity: sha512-I1fSfDCZL5P0v33sVqeTDSpcstAg/N+wF5HS033mogOVIp4B+oHC7oOCsA3axAbBSGTJ8QubbNmnIRN/h8U7hg==}
     peerDependencies:
-      ws: ^8.21.0
+      ws: ^8.23.0
 
   javascript-natural-sort@0.7.1:
     resolution: {integrity: sha512-nO6jcEfZWQXDhOiBtG2KvKyEptz7RVbpGP4vTD2hLBdmNQSsCiicO2Ioinv6UI4y9ukqnBpy+XZ9H6uLNgJTlw==}
@@ -4776,8 +4776,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@7.5.13:
-    resolution: {integrity: sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==}
+  ws@7.5.15:
+    resolution: {integrity: sha512-BJnqpJuX9+Jc4vWQXoqKT7rjr5k5kc6PfFjtc8MeMgZGRaEBVcMwOpXqh5JIfSnm27PDlllxHggyUvB8CSMM1g==}
     engines: {node: '>=8.3.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -4788,20 +4788,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: '>=5.0.2'
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
-
-  ws@8.22.2:
-    resolution: {integrity: sha512-/rEZ2ejown2N5gxVTHUu9bVVC7ttu0/Tgzf5hbTOixR3Fs7mbbXgn2DbdbcKgJOmpQMtrIUWivtYuVMnp/W/yA==}
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -7162,7 +7150,7 @@ snapshots:
       '@solana/functional': 8.6.0(typescript@5.7.2)
       '@solana/rpc-subscriptions-spec': 8.6.0(typescript@5.7.2)
       '@solana/subscribable': 8.6.0(typescript@5.7.2)
-      ws: 8.22.2
+      ws: 8.23.2
     optionalDependencies:
       typescript: 5.7.2
     transitivePeerDependencies:
@@ -7874,7 +7862,7 @@ snapshots:
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/safe-json': 1.0.2
       events: 3.3.0
-      ws: 7.5.13
+      ws: 7.5.15
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -8679,7 +8667,7 @@ snapshots:
       '@types/node': 22.7.5
       aes-js: 4.0.0-beta.5
       tslib: 2.7.0
-      ws: 8.22.2
+      ws: 8.23.2
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -9003,14 +8991,9 @@ snapshots:
 
   isexe@2.0.0: {}
 
-  isows@1.0.7(ws@8.21.0):
+  isows@1.0.7(ws@8.23.2):
     dependencies:
-      ws: 8.21.0
-    optional: true
-
-  isows@1.0.7(ws@8.22.2):
-    dependencies:
-      ws: 8.22.2
+      ws: 8.23.2
 
   javascript-natural-sort@0.7.1: {}
 
@@ -9989,9 +9972,9 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@5.7.2)(zod@3.22.4)
-      isows: 1.0.7(ws@8.22.2)
+      isows: 1.0.7(ws@8.23.2)
       ox: 0.11.3(typescript@5.7.2)(zod@3.22.4)
-      ws: 8.22.2
+      ws: 8.23.2
     optionalDependencies:
       typescript: 5.7.2
     transitivePeerDependencies:
@@ -10006,9 +9989,9 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@5.7.2)(zod@3.25.76)
-      isows: 1.0.7(ws@8.22.2)
+      isows: 1.0.7(ws@8.23.2)
       ox: 0.11.3(typescript@5.7.2)(zod@3.25.76)
-      ws: 8.22.2
+      ws: 8.23.2
     optionalDependencies:
       typescript: 5.7.2
     transitivePeerDependencies:
@@ -10023,9 +10006,9 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@5.7.2)(zod@3.25.76)
-      isows: 1.0.7(ws@8.21.0)
+      isows: 1.0.7(ws@8.23.2)
       ox: 0.14.67(typescript@5.7.2)(zod@3.25.76)
-      ws: 8.21.0
+      ws: 8.23.2
     optionalDependencies:
       typescript: 5.7.2
     transitivePeerDependencies:
@@ -10109,12 +10092,9 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@7.5.13: {}
+  ws@7.5.15: {}
 
-  ws@8.21.0:
-    optional: true
-
-  ws@8.22.2: {}
+  ws@8.23.2: {}
 
   y18n@4.0.3: {}
 
