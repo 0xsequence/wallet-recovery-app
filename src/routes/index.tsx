@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { Route, HashRouter as Router, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { NAVIGATION_KEY } from '~/constants/storage'
@@ -18,14 +18,7 @@ const RouterContent = () => {
   const navigate = useNavigate()
   const location = useLocation()
 
-  // While the guard's redirect is pending, render the recovery route so a stale wallet URL never mounts its page
-  const holdRoutes = useRef(sessionStorage.getItem(`${NAVIGATION_KEY}-redirect`) === 'true')
-
   useEffect(() => {
-    if (location.pathname === '/recovery') {
-      holdRoutes.current = false
-    }
-
     // Check if we should redirect to recovery page
     // This happens when state was cleared on refresh
     const shouldRedirect = sessionStorage.getItem(`${NAVIGATION_KEY}-redirect`)
@@ -53,7 +46,7 @@ const RouterContent = () => {
 
   return (
     <>
-      <Routes location={holdRoutes.current ? '/recovery' : undefined}>
+      <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="recovery" element={<Recovery />} />
         <Route path="wallet-v2-recovery" element={<WalletV2Recovery />} />
