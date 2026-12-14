@@ -103,12 +103,12 @@ export function QueuePayloadItem({ payload, executedHidden = false }: { payload:
 
 			{/* Show collapsible for non-executed items */}
 			{parsedCalls.length > 0 && !isExecuted && (
-				<PayloadDetailsCollapsible parsedCalls={parsedCalls} tokenMetadata={tokenMetadata} />
+				<PayloadDetailsCollapsible parsedCalls={parsedCalls} tokenMetadata={tokenMetadata} chainId={payload.chainId} />
 			)}
 
 			{/* Show execution details for executed items */}
 			{parsedCalls.length > 0 && isExecuted && (
-				<ExecutionDetails parsedCalls={parsedCalls} tokenMetadata={tokenMetadata} />
+				<ExecutionDetails parsedCalls={parsedCalls} tokenMetadata={tokenMetadata} chainId={payload.chainId} />
 			)}
 
 		</div>
