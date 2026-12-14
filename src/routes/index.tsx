@@ -62,7 +62,7 @@ export const AppRouter = () => {
 
   return (
     <WalletRecoveryProvider value={value}>
-      <Router basename={'/'}>
+      <Router basename={'/'} useTransitions={false}>
         <RouterContent />
       </Router>
     </WalletRecoveryProvider>
