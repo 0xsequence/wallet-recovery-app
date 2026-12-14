@@ -8,7 +8,7 @@ import { useAwaitReceipt } from './use-await-receipt'
 import { useObservable } from 'micro-observables'
 import { useStore } from '~/stores'
 import { WalletStore } from '~/stores/WalletStore'
-import { Address } from 'viem'
+import { Address, isAddress } from 'viem'
 import { AuthStore } from '~/stores/AuthStore'
 
 export function useCreateCalls() {
@@ -20,9 +20,18 @@ export function useCreateCalls() {
   useAwaitReceipt(txnId)
   const selectedExternalWalletAddress = useObservable(walletStore.selectedExternalWalletAddress)
 
-  async function createCalls(items: TokenRecord[], chainId: number, customAmount?: string): Promise<string | undefined> {
+  async function createCalls(
+    items: TokenRecord[],
+    chainId: number,
+    to: string,
+    customAmount?: string
+  ): Promise<string | undefined> {
     if (!selectedExternalWalletAddress) {
       throw new Error('No external wallet address selected')
+    }
+
+    if (!isAddress(to)) {
+      throw new Error('Invalid recipient address')
     }
 
     if (!accountAddress) {
@@ -38,7 +47,7 @@ export function useCreateCalls() {
       const result = createTransactionRequest(
         item,
         accountAddress as Address,
-        selectedExternalWalletAddress as Address,
+        to,
         amount
       )
 
