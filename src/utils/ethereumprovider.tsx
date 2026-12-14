@@ -31,6 +31,10 @@ export async function createProvider(showQr: boolean): Promise<EthereumProvider>
     projectId: WALLET_CONNECT_PROJECT_ID,
     showQrModal: showQr,
     optionalChains: WALLET_CONNECT_CHAIN_IDS,
+    // Own Core, relayer and storage. Without a prefix this provider shares the global Core with the
+    // Connected Dapps SignClient (WalletConnectSignClientStore), which then drops the relay subscription
+    // for this session and wallet replies (signatures, rejections) never arrive.
+    customStoragePrefix: 'external-wallet',
     metadata: {
       name: 'Sequence Recovery Wallet External Wallet',
       description: '',
