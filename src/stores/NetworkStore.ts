@@ -4,6 +4,7 @@ import { ethers, isError } from 'ethers'
 import { WritableObservable } from 'micro-observables'
 
 import { DEFAULT_TRACKER_OPTIONS, TRACKER_OPTIONS } from '~/utils/tracker'
+import { createValidationProviderResolver } from '~/utils/validation-provider'
 
 import { DEFAULT_PUBLIC_RPC_LIST, IGNORED_CHAIN_IDS } from '~/constants/network'
 import { LocalStorageKey } from '~/constants/storage'
@@ -138,6 +139,10 @@ export class NetworkStore {
     this.userAdditionNetworkChainIds.set(this.local.networksUserAdditions.get()?.map(n => n.chainId) ?? [])
 
     this.networks.set(updatedNetworkConfigs)
+
+    // When several signatures exist for the same payload (e.g. after a guard key rotation), use one that validates
+    // on the chain it was made for. Signatures without a chain id are checked on mainnet.
+    TRACKER_OPTIONS.validationProviders = createValidationProviderResolver(updatedNetworkConfigs)
   }
 
   async isValidRpcUrl(rpcUrl: string) {
