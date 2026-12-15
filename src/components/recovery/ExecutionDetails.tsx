@@ -5,6 +5,7 @@ import CollectionIcon from '~/assets/icons/collection.svg'
 import { ethers } from 'ethers'
 import { Address } from "viem"
 import { truncateAddress } from "~/utils/truncateAddress"
+import { getNativeTokenInfo } from "~/utils/network"
 
 
 
@@ -22,10 +23,13 @@ type ParsedCall = {
 type ExecutionDetailsProps = {
        parsedCalls: ParsedCall[]
        tokenMetadata: Map<string, { decimals: number; symbol: string }>
+       chainId: number
 }
 
 
-function ExecutionDetails({ parsedCalls, tokenMetadata }: ExecutionDetailsProps) {
+function ExecutionDetails({ parsedCalls, tokenMetadata, chainId }: ExecutionDetailsProps) {
+       const nativeSymbol =
+              getNativeTokenInfo(chainId as Parameters<typeof getNativeTokenInfo>[0])?.symbol ?? 'native tokens'
        const getTransferIcon = (type: string) => {
               if (type === 'native' || type === 'erc20') {
                      return CoinIcon
@@ -115,7 +119,7 @@ function ExecutionDetails({ parsedCalls, tokenMetadata }: ExecutionDetailsProps)
 
                                           {(parsedCall.type === 'native' || parsedCall.type === 'erc20') && parsedCall.amount !== undefined && (() => {
                                                  const decimals = parsedCall.type === 'native' ? 18 : tokenMetadata.get(parsedCall.contractAddress!)?.decimals ?? 18
-                                                 const symbol = parsedCall.type === 'native' ? 'ETH' : tokenMetadata.get(parsedCall.contractAddress!)?.symbol ?? 'tokens'
+                                                 const symbol = parsedCall.type === 'native' ? nativeSymbol : tokenMetadata.get(parsedCall.contractAddress!)?.symbol ?? 'tokens'
 
                                                  const amountStr = parsedCall.amount.toString()
                                                  const formattedAmount = ethers.formatUnits(amountStr, decimals)

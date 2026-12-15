@@ -19,6 +19,7 @@ export function useTokenRecovery() {
 
   const handleEnqueueTokenPayload = async (
     token: TokenBalance,
+    to: string,
     amount?: string
   ): Promise<string | undefined> => {
     if (!walletStore.selectedExternalProvider.get()) {
@@ -41,13 +42,14 @@ export function useTokenRecovery() {
     }
 
     // Return the recoveryPayloadId so caller can track the transaction
-    const recoveryPayloadId = await createCalls([tokenRecord], tokenRecord.chainId, amountInSmallestUnit)
+    const recoveryPayloadId = await createCalls([tokenRecord], tokenRecord.chainId, to, amountInSmallestUnit)
 
     return recoveryPayloadId
   }
 
   const handleEnqueueCollectiblePayload = async (
     collectible: CollectibleInfo,
+    to: string,
     amount?: string
   ): Promise<string | undefined> => {
     if (!walletStore.selectedExternalProvider.get()) {
@@ -69,7 +71,7 @@ export function useTokenRecovery() {
       amountInSmallestUnit = amountBigInt.toString()
     }
 
-    const recoveryPayloadId = await createCalls([tokenRecord], tokenRecord.chainId, amountInSmallestUnit)
+    const recoveryPayloadId = await createCalls([tokenRecord], tokenRecord.chainId, to, amountInSmallestUnit)
 
     return recoveryPayloadId
   }

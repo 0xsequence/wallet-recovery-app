@@ -148,9 +148,9 @@ function WalletV3Recovery() {
         isDismissible={isSendTokenModalDismissible}
         tokenBalance={pendingSendToken}
         onClose={handleCloseSendToken}
-        onRecover={async ({ amount }) => {
-          if (amount && pendingSendToken) {
-            return await handleEnqueueTokenPayload(pendingSendToken, amount)
+        onRecover={async ({ amount, to }) => {
+          if (amount && to && pendingSendToken) {
+            return await handleEnqueueTokenPayload(pendingSendToken, to, amount)
           }
           return undefined
         }}
@@ -162,9 +162,9 @@ function WalletV3Recovery() {
         isDismissible={isSendCollectibleModalDismissible}
         collectibleInfo={pendingSendCollectible}
         onClose={handleCloseSendCollectible}
-        onRecover={async ({ amount }) => {
-          if (amount && pendingSendCollectible) {
-            return await handleEnqueueCollectiblePayload(pendingSendCollectible, amount)
+        onRecover={async ({ amount, to }) => {
+          if (amount && to && pendingSendCollectible) {
+            return await handleEnqueueCollectiblePayload(pendingSendCollectible, to, amount)
           }
           return undefined
         }}

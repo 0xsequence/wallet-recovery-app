@@ -15,6 +15,7 @@ import { AmountInput } from '~/components/send/AmountInput'
 import { AddressInput } from '~/components/send/AddressInput'
 import { TransactionSuccess } from '~/components/send/TransactionSuccess'
 import { SendActions } from '~/components/send/SendActions'
+import { RecipientChangedNotice } from '~/components/send/RecipientChangedNotice'
 
 import { useSendForm } from '~/hooks/use-send-form'
 import { useTransactionStatus } from '~/hooks/use-transaction-status'
@@ -39,21 +40,23 @@ export default function SendToken({
   const [recoveryPayloadId, setRecoveryPayloadId] = useState<string | undefined>(undefined)
   const [isWaitingForSignature, setIsWaitingForSignature] = useState(false)
 
-  const {
-    amount,
-    toAddress,
-    sendToExternalWallet,
-    isSendingToExternalWallet,
-    setAmount,
-    setToAddress,
-    setSendToExternalWallet
-  } = useSendForm()
-
   const { transaction, isSigned, isRejected } = useTransactionStatus(
     recoveryPayloadId,
     isWaitingForSignature,
     setIsWaitingForSignature
   )
+
+  const {
+    amount,
+    toAddress,
+    sendToExternalWallet,
+    isSendingToExternalWallet,
+    isRecipientChangePending,
+    setAmount,
+    setToAddress,
+    setSendToExternalWallet,
+    confirmRecipientChange
+  } = useSendForm(undefined, undefined, { locked: isWaitingForSignature || isSigned })
 
   useModalDismissibility(recoveryPayloadId, isWaitingForSignature, onDismissibleChange)
 
@@ -64,18 +67,13 @@ export default function SendToken({
     return !hasSufficientBalance(amount, tokenBalance.balance, tokenBalance.contractInfo?.decimals ?? 18)
   }, [amount, tokenBalance])
 
-  // Set default values: maximum balance and external wallet address
+  // Set default amount: maximum balance (useSendForm sets the recipient)
   useEffect(() => {
     if (tokenBalance) {
       const maxBalance = formatBalance(tokenBalance.balance, tokenBalance.contractInfo?.decimals ?? 18)
       setAmount(maxBalance)
-
-      const externalWalletAddress = walletStore.selectedExternalWalletAddress.get()
-      if (externalWalletAddress) {
-        setToAddress(externalWalletAddress)
-      }
     }
-  }, [tokenBalance, setAmount, setToAddress, walletStore])
+  }, [tokenBalance, setAmount])
 
   if (!tokenBalance) {
     return null
@@ -95,7 +93,7 @@ export default function SendToken({
   }
 
   const handleRecover = async () => {
-    if (toAddress && amount) {
+    if (toAddress && amount && !isRecipientChangePending) {
       setRecoveryPayloadId(undefined)
       setIsWaitingForSignature(true)
 
@@ -163,6 +161,10 @@ export default function SendToken({
             </Text>
           </div>
         </Button>
+
+        {isRecipientChangePending && (
+          <RecipientChangedNotice address={toAddress} onConfirm={confirmRecipientChange} />
+        )}
       </div>
 
       <div className='my-0' />
@@ -186,6 +188,7 @@ export default function SendToken({
             !toAddress ||
             !amount ||
             insufficientBalance ||
+            isRecipientChangePending ||
             !isAddress(toAddress)
           }
           connectedWalletName={connectedWalletName}

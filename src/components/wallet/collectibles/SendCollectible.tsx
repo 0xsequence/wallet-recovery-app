@@ -16,6 +16,7 @@ import { AmountInput } from '~/components/send/AmountInput'
 import { AddressInput } from '~/components/send/AddressInput'
 import { TransactionSuccess } from '~/components/send/TransactionSuccess'
 import { SendActions } from '~/components/send/SendActions'
+import { RecipientChangedNotice } from '~/components/send/RecipientChangedNotice'
 
 import { useSendForm } from '~/hooks/use-send-form'
 import { useTransactionStatus } from '~/hooks/use-transaction-status'
@@ -40,21 +41,23 @@ export default function SendCollectible({
   const [recoveryPayloadId, setRecoveryPayloadId] = useState<string | undefined>(undefined)
   const [isWaitingForSignature, setIsWaitingForSignature] = useState(false)
 
-  const {
-    amount,
-    toAddress,
-    sendToExternalWallet,
-    isSendingToExternalWallet,
-    setAmount,
-    setToAddress,
-    setSendToExternalWallet
-  } = useSendForm()
-
   const { transaction, isSigned, isRejected } = useTransactionStatus(
     recoveryPayloadId,
     isWaitingForSignature,
     setIsWaitingForSignature
   )
+
+  const {
+    amount,
+    toAddress,
+    sendToExternalWallet,
+    isSendingToExternalWallet,
+    isRecipientChangePending,
+    setAmount,
+    setToAddress,
+    setSendToExternalWallet,
+    confirmRecipientChange
+  } = useSendForm(undefined, undefined, { locked: isWaitingForSignature || isSigned })
 
   useModalDismissibility(recoveryPayloadId, isWaitingForSignature, onDismissibleChange)
 
@@ -73,7 +76,7 @@ export default function SendCollectible({
     return !hasSufficientBalance(amount, balance as BigNumberish, decimals)
   }, [amount, collectibleInfo])
 
-  // Set default values: maximum balance/1 for ERC721 and external wallet address
+  // Set default amount: maximum balance or 1 for ERC721 (useSendForm sets the recipient)
   useEffect(() => {
     if (collectibleInfo) {
       const isERC721 = collectibleInfo.collectibleInfoParams.contractType === 'ERC721'
@@ -88,13 +91,8 @@ export default function SendCollectible({
           setAmount(maxBalance)
         }
       }
-
-      const externalWalletAddress = walletStore.selectedExternalWalletAddress.get()
-      if (externalWalletAddress) {
-        setToAddress(externalWalletAddress)
-      }
     }
-  }, [collectibleInfo, setAmount, setToAddress, walletStore])
+  }, [collectibleInfo, setAmount])
 
   if (!collectibleInfo) {
     return null
@@ -120,7 +118,7 @@ export default function SendCollectible({
   }
 
   const handleRecover = async () => {
-    if (toAddress && amount) {
+    if (toAddress && amount && !isRecipientChangePending) {
       setRecoveryPayloadId(undefined)
       setIsWaitingForSignature(true)
 
@@ -198,6 +196,10 @@ export default function SendCollectible({
           </div>
         </Button>
 
+        {isRecipientChangePending && (
+          <RecipientChangedNotice address={toAddress} onConfirm={confirmRecipientChange} />
+        )}
+
       </div>
 
       <div className='my-0' />
@@ -221,6 +223,7 @@ export default function SendCollectible({
             !toAddress ||
             !amount ||
             insufficientBalance ||
+            isRecipientChangePending ||
             !isAddress(toAddress)
           }
           connectedWalletName={connectedWalletName}
