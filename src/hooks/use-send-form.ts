@@ -61,10 +61,12 @@ export function useSendForm(
     if (value) {
       // Checking the box is an explicit choice of the address it shows
       setConfirmedExternalAddress(externalWalletAddress)
-    } else {
+    } else if (!isRecipientChangePending) {
       // Start editing from the address that was shown
       setTypedToAddress(externalWalletAddress)
     }
+    // Unchecking while an account change is unconfirmed must not accept the new account: the field falls back to
+    // what the user last typed, or stays empty
     setSendToExternalWalletState(value)
   }
 
