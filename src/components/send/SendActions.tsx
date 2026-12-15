@@ -21,7 +21,8 @@ export function SendActions({
   return (
     <div className="flex flex-col gap-2 p-6 pt-0 transition-all duration-300">
       <div className="flex flex-row items-center justify-end gap-2">
-        <Button size="md" shape="square" disabled={isWaitingForSignature} onClick={onCancel}>
+        {/* Kept enabled while waiting: a wallet may never answer the request (e.g. a rejection that WalletConnect never relays). */}
+        <Button size="md" shape="square" onClick={onCancel}>
           Cancel
         </Button>
 

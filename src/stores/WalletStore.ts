@@ -342,17 +342,18 @@ export class WalletStore {
       })
     }
 
-    providerDetail.provider.on('accountsChanged', async accounts => {
+    providerDetail.provider.on('accountsChanged', (accounts: string[]) => {
+      // Ignore listeners left on a provider that is no longer selected
+      if (this.selectedExternalProvider.get() !== providerDetail) {
+        return
+      }
       if (accounts.length === 0) {
         this.selectedExternalProvider.set(undefined)
         this.selectedExternalWalletAddress.set(undefined)
         return
       }
-      if (accounts[0] !== externalProviderAddress) {
-        const newExternalProviderAccounts = await this.getExternalProviderAccounts(providerDetail.provider)
-        const newExternalProviderAddress = newExternalProviderAccounts[0]
-        this.selectedExternalWalletAddress.set(newExternalProviderAddress)
-      }
+      // Always take the current account: comparing with the address at connect time missed switching back to it
+      this.selectedExternalWalletAddress.set(ethers.getAddress(accounts[0].toLowerCase()))
     })
   }
 

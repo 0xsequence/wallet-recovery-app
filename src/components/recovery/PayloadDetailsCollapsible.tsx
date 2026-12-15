@@ -5,6 +5,7 @@ import CoinIcon from '~/assets/icons/coin.svg'
 import CollectionIcon from '~/assets/icons/collection.svg'
 import { Address } from 'viem'
 import { truncateAddress } from '~/utils/truncateAddress'
+import { getNativeTokenInfo } from '~/utils/network'
 
 type ParsedCall = {
        type: 'native' | 'erc20' | 'erc721' | 'erc1155' | 'unknown'
@@ -20,9 +21,12 @@ type ParsedCall = {
 type PayloadDetailsCollapsibleProps = {
        parsedCalls: ParsedCall[]
        tokenMetadata: Map<string, { decimals: number; symbol: string }>
+       chainId: number
 }
 
-function PayloadDetailsCollapsible({ parsedCalls, tokenMetadata }: PayloadDetailsCollapsibleProps) {
+function PayloadDetailsCollapsible({ parsedCalls, tokenMetadata, chainId }: PayloadDetailsCollapsibleProps) {
+       const nativeSymbol =
+              getNativeTokenInfo(chainId as Parameters<typeof getNativeTokenInfo>[0])?.symbol ?? 'native tokens'
        return (
               <Collapsible label="Show details">
                      <div className='flex flex-col gap-1.5 mt-2'>
@@ -112,7 +116,7 @@ function PayloadDetailsCollapsible({ parsedCalls, tokenMetadata }: PayloadDetail
 
                                                         {(parsedCall.type === 'native' || parsedCall.type === 'erc20') && parsedCall.amount !== undefined && (() => {
                                                                const decimals = parsedCall.type === 'native' ? 18 : tokenMetadata.get(parsedCall.contractAddress!)?.decimals ?? 18
-                                                               const symbol = parsedCall.type === 'native' ? 'ETH' : tokenMetadata.get(parsedCall.contractAddress!)?.symbol ?? 'tokens'
+                                                               const symbol = parsedCall.type === 'native' ? nativeSymbol : tokenMetadata.get(parsedCall.contractAddress!)?.symbol ?? 'tokens'
 
                                                                // Format the amount with proper decimal precision
                                                                const amountStr = parsedCall.amount.toString()
